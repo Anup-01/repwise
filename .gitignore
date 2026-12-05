@@ -21,3 +21,10 @@ private-media/
 # Logs
 *.log
 npm-debug.log*
+
+
+k8s/repwise.yaml
+
+# Local database backups
+backups/
+backups/
