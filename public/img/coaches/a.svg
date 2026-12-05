@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 24 304 304" role="img" aria-label="Illustrated portrait of coach a">
+<defs><linearGradient id="bga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#F29A2E"/></linearGradient>
+<clipPath id="ca"><rect width="400" height="400"/></clipPath></defs>
+<g clip-path="url(#ca)">
+<rect width="400" height="400" fill="url(#bga)"/>
+<circle cx="330" cy="70" r="90" fill="#fff" opacity=".08"/><circle cx="50" cy="330" r="110" fill="#000" opacity=".06"/>
+
+<path d="M30 410 C30 322 108 282 200 282 C292 282 370 322 370 410 Z" fill="#232A5C"/>
+<path d="M150 284 C165 318 235 318 250 284 L262 292 C246 336 154 336 138 292 Z" fill="#FFB43B"/>
+<rect x="172" y="212" width="56" height="84" rx="22" fill="#B07448"/>
+<path d="M170 290 C180 318 220 318 230 290 L226 262 L174 262 Z" fill="#C98B5E"/>
+<ellipse cx="136" cy="176" rx="12" ry="19" fill="#B07448"/><ellipse cx="264" cy="176" rx="12" ry="19" fill="#B07448"/>
+<ellipse cx="200" cy="170" rx="64" ry="78" fill="#C98B5E"/>
+<path d="M134 150 C128 90 170 70 204 72 C246 72 274 100 266 152 C258 124 238 108 200 108 C168 108 146 122 134 150 Z" fill="#17120f"/>
+<path d="M164 146 q14 -8 28 0" stroke="#1b1410" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M208 146 q14 -8 28 0" stroke="#1b1410" stroke-width="6" stroke-linecap="round" fill="none"/>
+<ellipse cx="178" cy="166" rx="6" ry="7" fill="#1b1410"/><ellipse cx="222" cy="166" rx="6" ry="7" fill="#1b1410"/>
+<circle cx="180" cy="164" r="2" fill="#fff"/><circle cx="224" cy="164" r="2" fill="#fff"/>
+<path d="M198 172 q-6 22 2 26 q6 -1 6 -4" stroke="#B07448" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M140 190 C142 252 168 266 200 266 C232 266 258 252 260 190 C250 214 232 222 200 222 C168 222 150 214 140 190 Z" fill="#17120f"/><path d="M178 226 q22 12 44 0" stroke="#7a4a30" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g></svg>

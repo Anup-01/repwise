@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repwise – Workouts that fit your week</title>
+<meta name='description' content='Build a weekly workout plan, explore 360+ exercises, time your sets, track progress and book live coaching.'>
+<meta name="theme-color" content="#0b0c0e">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.RWM={disc:function(){return 10},pick:function(){},reload:function(){}}</script>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/builder.css">
+<link rel="stylesheet" href="/dashboard.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/polish.css">
+<link rel="stylesheet" href="/ui2.css">
+<link rel="stylesheet" href="/access.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="logo" href="/" aria-label="Repwise home">rep<i>wise</i></a>
+<nav aria-label="Main"><a href='/plan' data-route='plan'>Plan builder</a><a href='/exercises' data-route='exercises'>Exercises</a><a href='/events' data-route='events'>Events</a><a href='/coaching' data-route='coaching'>Coaching</a><a href='/pricing' data-route='pricing'>Pricing</a><a href='/articles'>Articles</a><a href='/ai-coach' data-route='ai'>AI Coach</a><a href='/dashboard' data-route='dashboard'>Dashboard</a><a href='/messages' data-route='messages' id='navMsg' hidden>Messages<b class='dot' id='navMsgN' hidden></b></a></nav>
+<span id='authBox'></span>
+<button class="theme" id="themeBtn" aria-label="Switch light or dark theme">Theme</button>
+<button class="theme menu-btn" data-x="menu" aria-haspopup="dialog">Menu</button>
+</div></header>
+
+<main id="main"><span id="top"></span>
+<section class="hero"><div class="wrap">
+<div>
+<h1>Train hard.<br><em>Skip the guesswork.</em></h1>
+<p>Build a plan, learn every exercise and time every set. Free to start.</p>
+<div class="row"><a class="btn hot" href="/plan">Build my plan</a><a class="btn ghost" href="/exercises">Browse exercises</a></div>
+<ul class="facts" id="facts" aria-label="What is included"><li>Free plan builder</li><li>Exercise library with filters</li><li>Live 1-to-1 coaching</li></ul>
+</div>
+<div class="timer" id="timer" role="group" aria-label="Interval timer">
+<div class="chips tpre" id="tpre" role="group" aria-label="Timer presets"></div>
+<div class="phase" id="phase" role="status" aria-live="polite">READY</div>
+<div class="clock" id="clock" aria-live="off" aria-label="Time left">00:40</div>
+<div class="bar"><b id="prog"></b></div>
+<div class="set">
+<label for="tw">Work (sec)<input id="tw" type="number" min="5" max="600" value="40" inputmode="numeric"></label>
+<label for="tr">Rest (sec)<input id="tr" type="number" min="0" max="600" value="20" inputmode="numeric"></label>
+<label for="tn">Rounds<input id="tn" type="number" min="1" max="50" value="8" inputmode="numeric"></label>
+</div>
+<p class="terr" id="terr" role="alert"></p><p class="tsum" id="tsum"></p>
+<div class="row" style="justify-content:center"><button class="btn" id="go">Start</button><button class="btn" id="rs">Reset</button></div>
+</div>
+</div></section>
+
+<section id="benefits"><div class="wrap"><div class="explore">
+<a class="tile t1" href="/plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><b>Plan builder</b><span>Generate or build your own</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="tile t2" href="/exercises"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><b>Exercise library</b><span>360 exercises, 10 categories</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="tile t3" href="/ai-coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg><b>AI Coach</b><span>Ask, plan and track with AI</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="tile t4" href="/coaching"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><b>Coaching</b><span>One-to-one with a coach</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="tile t5" href="/dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><b>Dashboard</b><span>Log workouts, track streaks</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="tile t6" href="/pricing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg><b>Plans and pricing</b><span>Free to start</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></div></section>
+
+<section id="previews"><div class="wrap">
+<h2>Workout templates</h2>
+<p class="lead" id="pvLead">Ready-made programmes by goal and level.</p>
+<div id="tplApp" aria-live="polite"><div class="card"><div class="sk h"></div><div class="sk t"></div><div class="sk b"></div></div></div>
+</div></section>
+
+
+<section id="homeEvents"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Events</p><h2>Join a live session</h2><p class="lead">Free workshops, challenges and meetups. Pick one and register in seconds.</p></div><a class="btn-reg ghost" href="/events">All events<svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ev-grid" id="homeEventsGrid"><div class="ev-skel"></div><div class="ev-skel"></div><div class="ev-skel"></div></div></div></section>
+
+<section id="events"><div class="wrap"><div class="pg-hero ph-events"><div><p class="eyebrow">Events</p><h2>Train together, live</h2><p class="lead">Workshops, webinars, challenges and meetups with our coaches. Most are free; a few paid sessions go deeper. Pick one and reserve your spot in under a minute.</p></div><img src="/img/banner-events.svg" alt="" width="520" height="260"></div><div id="eventsApp"></div></div></section>
+<section id="event"><div class="wrap"><div id="eventApp"></div></div></section>
+
+<section id="plan"><div class="wrap">
+<div class="pg-hero ph-plan"><div><p class="eyebrow">Plan builder</p><h2>Build your week</h2><p class="lead">Pick a goal and the days you can train. Get a balanced plan in seconds, swap any exercise, then save it to your dashboard.</p>
+<ol class="pb-steps" aria-label="How it works"><li><b>1</b>Choose a goal</li><li><b>2</b>Set your week</li><li><b>3</b>Review &amp; save</li></ol></div><img src="/img/banner-plan.svg" alt="" width="520" height="260"></div>
+<div id="planApp"></div>
+</div></section>
+
+<section id="library"><div class="wrap">
+<h2>Exercise library</h2>
+<div id="libApp"></div>
+</div></section>
+
+<section id="tools"><div class="wrap">
+<h2>Calculators</h2>
+
+<div class="two">
+<div class="card">
+<h3 style="font-size:22px;margin-bottom:14px">Daily calories and macros</h3>
+<div class="form" style="margin-bottom:10px">
+<label class="f">Age<input id="age" type="number" value="28"></label>
+<label class="f">Sex<select id="sex"><option value="m">Male</option><option value="f">Female</option></select></label>
+<label class="f">Weight (kg)<input id="wt" type="number" value="70"></label>
+<label class="f">Height (cm)<input id="ht" type="number" value="172"></label>
+<label class="f">Activity<select id="act"><option value="1.2">Desk job, little exercise</option><option value="1.375">Train 1–3 days</option><option value="1.55" selected>Train 3–5 days</option><option value="1.725">Train 6–7 days</option></select></label>
+<label class="f">Goal<select id="cg"><option value="lose">Lose fat</option><option value="maintain" selected>Maintain</option><option value="gain">Gain muscle</option></select></label>
+</div>
+<div id="calOut"></div>
+</div>
+<div class="card">
+<h3 style="font-size:22px;margin-bottom:14px">One-rep max</h3>
+<div class="form" style="margin-bottom:10px">
+<label class="f">Exercise<select id="lex"><option>Bench press</option><option>Deadlift</option><option>Barbell squat</option><option>Overhead press</option></select></label>
+<label class="f">Weight lifted (kg)<input id="lw" type="number" value="60"></label>
+<label class="f">Reps done<input id="lr" type="number" value="8" min="1" max="12"></label>
+<label class="f">Body weight (kg)<input id="bw" type="number" value="70"></label>
+<label class="f">Sex<select id="rsex"><option value="m">Male</option><option value="f">Female</option></select></label>
+</div>
+<div id="rmOut"></div>
+</div>
+</div>
+</div></section>
+
+<section id='coaching'><div class='wrap'>
+<h2>Personal coaching</h2><p class='lead'>Book a one-to-one video session, or follow a structured program with a coach.</p>
+<div class='subtabs' role='tablist' aria-label='Coaching sections'><button type='button' role='tab' id='tabCoaches' data-o='ct' data-v='coaches' aria-selected='true' aria-controls='coachPanel'>1-to-1 coaching</button><button type='button' role='tab' id='tabPrograms' data-o='ct' data-v='programs' aria-selected='false' aria-controls='programs' tabindex='-1'>Training programs<em>New</em></button></div>
+<div id='coachPanel' role='tabpanel' aria-labelledby='tabCoaches'>
+<ul class='feats'><li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6L9 17l-5-5'/></svg>45-minute private video session</li><li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6L9 17l-5-5'/></svg>Private chat with your coach on Repwise. No phone numbers shared</li><li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6L9 17l-5-5'/></svg>Reschedule from your dashboard at no extra cost</li><li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6L9 17l-5-5'/></svg>Pro members get a discount on every session</li></ul>
+<div id='coachShow' aria-live='polite'></div>
+<div class='g3' id='coachCards' hidden></div>
+<div class='card' id='book'><h3>Book a session</h3>
+<div id='bookBox' aria-live='polite'></div>
+<p class='err' id='bmsg' role='status'></p><h4 class='sub'>Your sessions</h4><div id='sessions'></div></div>
+</div>
+<div id='programs' role='tabpanel' aria-labelledby='tabPrograms' hidden><p class='lead sub-lead'>Multi-week programs designed by our coaches. Pay once, start on the next Monday, and follow your progress on the dashboard.</p><div id='programsApp' aria-live='polite'></div></div>
+</div></section>
+<section id='pricing'><div class='wrap'><h2>Plans and pricing</h2><p class='lead'>Start free. Upgrade any time.</p><div class='g3' id='tiers'></div>
+<ul class='assure'><li><b>Cancel any time</b>You keep access until the end of the period you paid for.</li><li><b>Secure payments</b>Razorpay handles your card or UPI. Repwise never sees your details.</li><li><b>Coaching discount</b>Every Pro plan takes money off each coaching session.</li></ul></div></section>
+<section id='dashboard'><div class='wrap'><h2>My dashboard</h2><div id='dashBody'></div></div></section>
+<section id='aicoach' class='ai-sec' data-ai-page='aicoach'><div class='wrap'><div class='ai-top'><div class='ai-title'><span class='ai-badge' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a8 8 0 0 1-11.6 7.1L3 20l1-4.6A8 8 0 1 1 21 12z'/></svg></span><div><h2>AI Coach</h2><p>Ask about training, recovery and food.</p></div></div><nav class='aitabs' aria-label='AI tools'><a href='/ai-coach' data-ai='aicoach'><i></i>Coach</a><a href='/progress/insights' data-ai='insights'><i></i>Progress</a><a href='/nutrition' data-ai='nutrition'><i></i>Nutrition</a><a href='/workout-generator' data-ai='wgen'><i></i>Workouts</a></nav></div><div id='aiCoachApp'></div></div></section>
+<section id='insights' class='ai-sec' data-ai-page='insights'><div class='wrap'><div class='ai-top'><div class='ai-title'><span class='ai-badge' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='M7 15l4-4 3 3 5-6'/></svg></span><div><h2>Progress insights</h2><p>Your progress in charts. Download as PDF.</p></div></div><nav class='aitabs' aria-label='AI tools'><a href='/ai-coach' data-ai='aicoach'><i></i>Coach</a><a href='/progress/insights' data-ai='insights'><i></i>Progress</a><a href='/nutrition' data-ai='nutrition'><i></i>Nutrition</a><a href='/workout-generator' data-ai='wgen'><i></i>Workouts</a></nav></div><div id='insightsApp'></div></div></section>
+<section id='nutrition' class='ai-sec' data-ai-page='nutrition'><div class='wrap'><div class='ai-top'><div class='ai-title'><span class='ai-badge' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 3v7a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-3 5-3 8h3v10'/></svg></span><div><h2>Nutrition</h2><p>Log meals and track calories and macros.</p></div></div><nav class='aitabs' aria-label='AI tools'><a href='/ai-coach' data-ai='aicoach'><i></i>Coach</a><a href='/progress/insights' data-ai='insights'><i></i>Progress</a><a href='/nutrition' data-ai='nutrition'><i></i>Nutrition</a><a href='/workout-generator' data-ai='wgen'><i></i>Workouts</a></nav></div><div id='nutritionApp'></div></div></section>
+<section id='wgen' class='ai-sec' data-ai-page='wgen'><div class='wrap'><div class='ai-top'><div class='ai-title'><span class='ai-badge' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M13 2L4 14h7l-1 8 9-12h-7z'/></svg></span><div><h2>Workout generator</h2><p>Build a weekly plan or one session.</p></div></div><nav class='aitabs' aria-label='AI tools'><a href='/ai-coach' data-ai='aicoach'><i></i>Coach</a><a href='/progress/insights' data-ai='insights'><i></i>Progress</a><a href='/nutrition' data-ai='nutrition'><i></i>Nutrition</a><a href='/workout-generator' data-ai='wgen'><i></i>Workouts</a></nav></div><div id='wgenApp'></div></div></section>
+<section id='messages'><div class='wrap'><h2>Messages</h2><p class='lead'>Private chat. Your email and phone number stay hidden.</p><div id='chatApp'></div></div></section>
+<section id="journal" hidden><div class="wrap">
+<p class="eyebrow">Articles</p>
+<h2>From the training journal</h2>
+<div class="g3" id="jrGrid"></div>
+<p style="margin-top:20px"><a class="btn ghost" href="/articles">All articles</a></p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked</h2>
+<div class="faq" style="margin-top:22px">
+<details><summary>Is Repwise free?</summary><p>Yes. The plan builder, the exercise library with written instructions, the calculators, the dashboard and the workout log are free. Pro adds exercise demo videos and a discount on coaching sessions.</p></details>
+<details><summary>Do I need equipment?</summary><p>No. Choose “No equipment”, bands, dumbbells or a full gym, and both the plan builder and the exercise library only use what you have.</p></details>
+<details><summary>How do payments work?</summary><p>Payments are handled by Razorpay, so your card or UPI details never reach Repwise. The price is always set by our server, and Pro or your coaching session is only added after the payment is confirmed.</p></details>
+<details><summary>Does Pro renew automatically?</summary><p>That depends on the plan, and each plan card says which. Plans with automatic renewal charge you every period until you cancel, and your bank or UPI app asks you to approve the repeat payments. One-time plans are a prepaid term that ends by itself. Either way you can cancel from your dashboard and keep access until the end of the period you have paid for. We do not refund the unused part of a period.</p></details>
+<details><summary>How does coaching work?</summary><p>Choose a coach, a service and a time shown in your own time zone, then pay. Your slot is held for a few minutes while you pay. Once the payment is confirmed we create a Google Meet link and email it to you and your coach. Cancel at least 24 hours before the start for a full refund, or reschedule from your dashboard.</p></details>
+<details><summary>Is this medical advice?</summary><p>No. Repwise offers general training information. If you have an injury or a health condition, speak to a doctor before you start a new programme.</p></details>
+<details><summary>How is my password stored?</summary><p>Only as a salted hash, never as plain text. You can change it in Account settings, or reset it from the login window if you forget it.</p></details>
+</div>
+</div></section>
+
+<section id="start"><div class="wrap"><div class="cta-band"><h2>Ready for a plan that fits your week?</h2><div class="row"><a class="btn hot" href="/plan">Build my plan</a><button class="btn ghost" data-a="signup">Create free account</button></div></div></div></section>
+<section id="join"><div class="wrap">
+<div class="signup">
+<h2>One workout in your inbox every Monday</h2>
+<p>Short, free, and ready to do. Unsubscribe anytime.</p>
+<form id="sf"><input type="email" id="em" placeholder="you@example.com" required aria-label="Email address"><button class="btn" type="submit">Join the list</button></form>
+<div id="msg" role="status"></div>
+</div>
+</div></section>
+</main>
+<dialog id='dlg'></dialog><div id='toast' role='status' aria-live='polite'></div>
+<nav class="tabbar" id="tabbar" aria-label="Quick navigation">
+<a href="/" data-t="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="/plan" data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Plan</a>
+<a href="/exercises" data-t="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>Exercises</a>
+<a href="/coaching" data-t="coaching"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Coaching</a>
+<a href="/dashboard" data-t="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Me</a>
+</nav>
+<dialog id="menuDlg" class="sheet" aria-label="Menu"><button class="chip close" data-x="close-menu" aria-label="Close menu">Close</button><h3>Menu</h3>
+<nav aria-label="All sections"><a href="/plan">Plan builder</a><a href="/exercises">Exercises</a><a href="#timer">Timer</a><a href="#tools">Calculators</a><a href="/articles">Articles</a><a href="/events">Events</a><a href="/templates">Workout templates</a><a href="/coaching">Coaching</a><a href="/pricing">Pricing</a><a href="#faq">FAQ</a><a href="/dashboard">Dashboard</a><a href="/ai-coach">AI Coach</a><a href="/progress/insights">Progress insights</a><a href="/nutrition">Nutrition</a><a href="/workout-generator">Workout generator</a><a href="/messages" id="menuMsg" hidden>Messages</a><a href="#settings" data-x="account">Account settings</a><a href="#theme" data-x="theme">Switch light / dark theme</a></nav></dialog>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="#top">rep<i>wise</i></a><p>Workouts that fit your week. Plan, learn, time and track your training.</p></div>
+<div><h4>Train</h4><a href="/plan">Plan builder</a><a href="/exercises">Exercise library</a><a href="#timer">Interval timer</a><a href="#tools">Calculators</a></div>
+<div><h4>Learn</h4><a href="/articles">Articles</a><a href="/templates">Workout templates</a><a href="/coaching">Coaching</a><a href="/pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<div><h4>Account</h4><a href="/dashboard">Dashboard</a><a href="/messages">Messages</a><a href="#login" data-x="open-login">Log in</a><a href="#signup" data-x="open-signup">Sign up</a><a href="#settings" data-x="account">Account settings</a></div>
+</div>
+<div class="fnote">© 2026 Repwise. Training guidance is general information, not medical advice.</div>
+</div></footer>
+
+<script>
+const EX=[
+["Push-up","Chest","none","Beginner","Hands just wider than shoulders, body in a straight line. Lower your chest to the floor, then press back up.","Chest, front shoulders, triceps, core"],
+["Incline push-up","Chest","none","Beginner","Place hands on a bench or sturdy table. Lower your chest to the edge, then push away. An easier push-up.","Lower chest, shoulders, triceps"],
+["Decline push-up","Chest","none","Intermediate","Put your feet on a bench with hands on the floor. Lower under control and press up without sagging your hips.","Upper chest, front shoulders"],
+["Wide push-up","Chest","none","Intermediate","Set hands well outside shoulder width. Lower until your chest nearly touches the floor, then press up.","Outer chest, shoulders"],
+["Band chest press","Chest","band","Beginner","Wrap a band behind your back, hold the ends at chest height, and press forward until your arms are straight.","Chest, triceps, front shoulders"],
+["Dumbbell bench press","Chest","dumbbell","Intermediate","Lie on a bench, dumbbells at chest level. Press up until arms are straight, then lower slowly to the sides of your chest.","Chest, triceps, shoulders"],
+["Incline dumbbell press","Chest","dumbbell","Intermediate","Set a bench to about 30 degrees. Press the dumbbells up over your upper chest and lower with control.","Upper chest, front shoulders"],
+["Dumbbell fly","Chest","dumbbell","Intermediate","Lie on a bench, arms up with a slight elbow bend. Open your arms wide in an arc, then squeeze them back together.","Chest stretch and squeeze"],
+["Barbell bench press","Chest","barbell","Intermediate","Grip the bar slightly wider than shoulders. Lower it to mid-chest, then drive it up. Use a spotter for heavy sets.","Chest, triceps, front shoulders"],
+["Incline barbell press","Chest","barbell","Advanced","On a 30-degree bench, lower the bar to your upper chest and press it up in a slight arc over your shoulders.","Upper chest, shoulders, triceps"],
+["Pull-up","Back","none","Intermediate","Hang from a bar with an overhand grip. Pull your chest toward the bar, then lower fully with control.","Lats, upper back, biceps"],
+["Chin-up","Back","none","Intermediate","Hang with palms facing you, hands shoulder-width. Pull your chin over the bar and lower slowly.","Lats, biceps, mid back"],
+["Inverted row","Back","none","Beginner","Lie under a sturdy table or low bar, grab the edge, and keep your body straight. Pull your chest up to the edge.","Mid back, rear shoulders, biceps"],
+["Superman","Back","none","Beginner","Lie face down with arms forward. Lift arms, chest and legs a few inches, squeeze for a second, then lower.","Lower back, glutes, upper back"],
+["Band pull-apart","Back","band","Beginner","Hold a band at chest height with straight arms. Pull it apart by squeezing your shoulder blades together.","Rear shoulders, upper back"],
+["Band seated row","Back","band","Beginner","Sit with legs out and the band looped around your feet. Pull the handles to your ribs and squeeze your back.","Mid back, lats, biceps"],
+["Dumbbell row","Back","dumbbell","Beginner","Place one hand and knee on a bench. Pull the dumbbell to your hip, elbow close, then lower slowly.","Lats, mid back, biceps"],
+["Renegade row","Back","dumbbell","Advanced","From a push-up position on dumbbells, row one weight to your hip while keeping your hips still. Alternate sides.","Back, core, shoulders"],
+["Barbell bent-over row","Back","barbell","Intermediate","Hinge forward with a flat back, bar hanging. Pull it to your lower ribs and lower with control.","Lats, mid back, rear shoulders"],
+["Barbell deadlift","Back","barbell","Advanced","Bar over mid-foot, flat back, chest up. Push the floor away and stand tall, then lower the bar along your legs.","Back, glutes, hamstrings, grip"],
+["Bodyweight squat","Legs","none","Beginner","Feet shoulder-width. Sit your hips back and down until thighs are parallel, then stand up through your heels.","Quads, glutes"],
+["Reverse lunge","Legs","none","Beginner","Step one foot back and lower until both knees are about 90 degrees. Push through the front heel to stand.","Quads, glutes, balance"],
+["Glute bridge","Legs","none","Beginner","Lie on your back, knees bent. Drive your hips up until your body is straight, squeeze, then lower.","Glutes, hamstrings"],
+["Wall sit","Legs","none","Beginner","Slide down a wall until thighs are parallel to the floor. Hold with your back flat and knees over ankles.","Quads, endurance"],
+["Step-up","Legs","none","Beginner","Place one foot on a sturdy box or bench. Drive through that heel to stand tall, then step down slowly.","Quads, glutes"],
+["Calf raise","Legs","none","Beginner","Stand on the edge of a step. Rise onto your toes as high as you can, pause, then lower below the step.","Calves"],
+["Band lateral walk","Legs","band","Beginner","Put a band above your knees, sit into a quarter squat, and step sideways while keeping tension on the band.","Glutes, hip stability"],
+["Goblet squat","Legs","dumbbell","Beginner","Hold one dumbbell at your chest. Squat deep with an upright torso, then stand back up.","Quads, glutes, core"],
+["Dumbbell Romanian deadlift","Legs","dumbbell","Intermediate","Hold dumbbells at your thighs. Push your hips back with soft knees until you feel a hamstring stretch, then stand.","Hamstrings, glutes, lower back"],
+["Bulgarian split squat","Legs","dumbbell","Advanced","Rest your back foot on a bench, dumbbells in hand. Lower straight down on the front leg, then drive up.","Quads, glutes, balance"],
+["Barbell back squat","Legs","barbell","Intermediate","Bar on your upper back, chest up. Squat to parallel or below, keeping knees tracking over toes, and stand.","Quads, glutes, core"],
+["Pike push-up","Shoulders","none","Intermediate","Start in a downward-dog shape with hips high. Bend your elbows to lower your head toward the floor, then press up.","Front shoulders, triceps"],
+["Plank shoulder tap","Shoulders","none","Beginner","In a high plank, tap one shoulder with the opposite hand while keeping your hips from rocking. Alternate.","Shoulder stability, core"],
+["Arm circles","Shoulders","none","Beginner","Hold your arms out to the sides and make small, then large circles, 20 each way. Good as a warm-up.","Shoulder endurance and mobility"],
+["Band lateral raise","Shoulders","band","Beginner","Stand on a band and lift your arms out to shoulder height with a slight elbow bend. Lower slowly.","Side shoulders"],
+["Band face pull","Shoulders","band","Beginner","Anchor a band at head height. Pull it toward your face with elbows high, squeezing your rear shoulders.","Rear shoulders, upper back"],
+["Dumbbell overhead press","Shoulders","dumbbell","Intermediate","Hold dumbbells at shoulder height. Press overhead until arms are straight, then lower with control.","Shoulders, triceps, upper chest"],
+["Arnold press","Shoulders","dumbbell","Intermediate","Start with palms facing you at chest height. Rotate your palms outward as you press overhead, then reverse.","All three shoulder heads"],
+["Dumbbell lateral raise","Shoulders","dumbbell","Beginner","Raise light dumbbells out to the sides to shoulder height, leading with your elbows, then lower slowly.","Side shoulders"],
+["Dumbbell rear delt fly","Shoulders","dumbbell","Intermediate","Hinge forward with a flat back. Open your arms out to the sides, squeezing your shoulder blades.","Rear shoulders, upper back"],
+["Barbell overhead press","Shoulders","barbell","Advanced","Bar at collarbone height. Squeeze your glutes and press straight overhead, moving your head through at the top.","Shoulders, triceps, core"],
+["Triceps dip","Arms","none","Intermediate","Hands on a bench behind you, legs out. Bend your elbows to about 90 degrees, then press back up.","Triceps, front shoulders"],
+["Diamond push-up","Arms","none","Intermediate","Make a diamond with your thumbs and index fingers under your chest. Lower and press up, elbows close to your body.","Triceps, inner chest"],
+["Band biceps curl","Arms","band","Beginner","Stand on a band, elbows pinned to your sides. Curl the handles to your shoulders and lower slowly.","Biceps"],
+["Band triceps pushdown","Arms","band","Beginner","Anchor a band overhead. Keep elbows tucked and push your hands down until your arms are straight.","Triceps"],
+["Dumbbell biceps curl","Arms","dumbbell","Beginner","Stand tall, elbows at your sides. Curl the dumbbells up without swinging, then lower over three seconds.","Biceps"],
+["Hammer curl","Arms","dumbbell","Beginner","Hold dumbbells with palms facing each other. Curl up while keeping your wrists neutral, then lower.","Biceps, forearms"],
+["Concentration curl","Arms","dumbbell","Beginner","Seated, brace your elbow on your inner thigh. Curl the dumbbell slowly and squeeze at the top.","Biceps peak"],
+["Overhead triceps extension","Arms","dumbbell","Beginner","Hold one dumbbell overhead with both hands. Bend your elbows to lower it behind your head, then extend.","Triceps, long head"],
+["Triceps kickback","Arms","dumbbell","Beginner","Hinge forward with your elbow tucked high. Straighten your arm behind you, pause, then bend it back.","Triceps"],
+["Barbell curl","Arms","barbell","Intermediate","Hold the bar with an underhand grip. Curl to your chest with elbows still, then lower under control.","Biceps, forearms"],
+["Plank","Core","none","Beginner","Forearms on the floor, body in a straight line from head to heels. Squeeze your abs and glutes and hold.","Deep core, shoulders"],
+["Side plank","Core","none","Beginner","Lie on your side, elbow under shoulder. Lift your hips into a straight line and hold. Repeat on the other side.","Obliques, hip stability"],
+["Dead bug","Core","none","Beginner","Lie on your back, arms up, knees bent over hips. Lower opposite arm and leg while your lower back stays flat.","Deep abs, coordination"],
+["Bird dog","Core","none","Beginner","On hands and knees, reach one arm and the opposite leg out straight. Hold for a second, then switch.","Core, lower back, glutes"],
+["Bicycle crunch","Core","none","Beginner","Lie back with hands by your head. Bring an elbow toward the opposite knee as you pedal your legs.","Abs, obliques"],
+["Mountain climber","Core","none","Intermediate","From a high plank, drive your knees toward your chest in quick alternation without bouncing your hips.","Abs, shoulders, conditioning"],
+["Lying leg raise","Core","none","Intermediate","Lie flat, legs straight. Lift them to vertical and lower slowly without letting your back arch.","Lower abs, hip flexors"],
+["Hanging knee raise","Core","none","Intermediate","Hang from a bar and lift your knees toward your chest without swinging, then lower with control.","Lower abs, grip"],
+["Band Pallof press","Core","band","Beginner","Stand side-on to an anchored band, hands at your chest. Press straight out and resist the pull from rotating you.","Obliques, anti-rotation"],
+["Russian twist","Core","dumbbell","Intermediate","Sit leaning back with feet lifted, holding a dumbbell. Rotate your torso side to side, touching the weight down.","Obliques, abs"],
+["Barbell rollout","Core","barbell","Advanced","Kneel and roll a loaded barbell forward as far as you can keep your back flat, then pull back with your abs.","Abs, lats, shoulders"]
+].map(([n,m,e,l,h,t])=>({n,m,e,l,h,t}));
+const EQ={none:"No equipment",band:"Bands",dumbbell:"Dumbbells",barbell:"Barbell",cable:"Cable machine",machine:"Gym machine",kettlebell:"Kettlebell"};
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* account state (demo data stays in this browser) */
+const store={set(){try{localStorage.setItem('rw',JSON.stringify(DB))}catch(e){}}};
+let DB={users:{},cur:null};try{DB=JSON.parse(localStorage.getItem('rw'))||DB}catch(e){}
+const U=()=>DB.cur&&DB.users[DB.cur]||null;
+const prem=()=>{const u=U();return !!u&&u.plan!=='free'};
+function demo(x){return `<details class='dm'><summary>Watch demo</summary><div class='vid'><span>▶ ${x.n}<br><small>Demo video coming soon for this exercise.</small></span></div></details>`}
+
+/* theme */
+$('themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+
+/* interval timer */
+let T={run:false,phase:'ready',left:0,total:0,round:1,id:null};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const cfg=()=>({w:Math.max(5,+$('tw').value||40),r:Math.max(0,+$('tr').value||0),n:Math.max(1,+$('tn').value||8)});
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=.08;o.frequency.value=880;o.start();o.stop(c.currentTime+.15)}catch(e){}}
+function draw(){const el=$('timer');el.className='timer '+(T.phase==='work'?'work':T.phase==='rest'?'rest':'');
+$('phase').textContent=T.phase==='ready'?'READY':T.phase==='done'?'DONE – GOOD WORK':(T.phase==='work'?'WORK':'REST')+' · ROUND '+T.round+' OF '+cfg().n;
+$('clock').textContent=fmt(T.phase==='ready'?cfg().w:T.left);
+$('prog').style.width=T.total?(100*(T.total-T.left)/T.total)+'%':'0';
+$('go').textContent=T.run?'Pause':(T.phase==='ready'||T.phase==='done'?'Start':'Resume')}
+function start(p){const c=cfg();T.phase=p;T.total=T.left=p==='work'?c.w:c.r;draw()}
+function tick(){T.left--;if(T.left<=0){const c=cfg();beep();
+ if(T.phase==='work'){if(c.r>0)start('rest');else if(T.round<c.n){T.round++;start('work')}else finish()}
+ else{if(T.round<c.n){T.round++;start('work')}else finish()}}
+ draw()}
+function finish(){clearInterval(T.id);T.run=false;T.phase='done';T.left=0;T.total=0}
+$('go').onclick=()=>{if(T.run){clearInterval(T.id);T.run=false}else{if(T.phase==='ready'||T.phase==='done'){T.round=1;start('work')}T.run=true;T.id=setInterval(tick,1000)}draw()};
+$('rs').onclick=()=>{clearInterval(T.id);T={run:false,phase:'ready',left:0,total:0,round:1,id:null};draw()};
+['tw','tr','tn'].forEach(i=>$(i).onchange=()=>{if(T.phase==='ready')draw()});draw();
+
+/* plan generator */
+const md=(n,x)=>({n:n+" day",m:Array(5).fill(x),t:x});
+const DAYS={push:{n:"Push",m:["Chest","Chest","Shoulders","Triceps"],t:"Chest, shoulders, triceps"},
+pull:{n:"Pull",m:["Back","Back","Biceps","Core"],t:"Back, biceps, core"},
+legs:{n:"Legs",m:["Legs","Legs","Legs","Core"],t:"Quads, glutes, hamstrings, core"},
+upper:{n:"Upper body",m:["Chest","Back","Shoulders","Biceps","Triceps"],t:"Chest, back, shoulders, arms"},
+lower:{n:"Lower body",m:["Legs","Legs","Legs","Core"],t:"Legs, glutes, core"},
+full:{n:"Full body",m:["Legs","Chest","Back","Shoulders","Core"],t:"Whole body"},
+mChest:md("Chest","Chest"),mBack:md("Back","Back"),mLegs:md("Leg","Legs"),mShoulders:md("Shoulder","Shoulders"),
+mArms:{n:"Arm day",m:["Triceps","Biceps","Triceps","Biceps","Biceps"],t:"Biceps, triceps"}};
+const SPL={ppl:{n:"Push / Pull / Legs",d:"Push trains chest, shoulders and triceps. Pull trains back, biceps and core. Legs trains quads, glutes and hamstrings.",seq:["push","pull","legs"]},
+muscle:{n:"One muscle per day",d:"Each day focuses on a single muscle group: chest, back, legs, shoulders, then arms.",seq:["mChest","mBack","mLegs","mShoulders","mArms"]},
+ul:{n:"Upper / Lower",d:"Upper days train chest, back, shoulders and arms. Lower days train legs, glutes and core.",seq:["upper","lower"]},
+full:{n:"Full body",d:"Every session trains your whole body. Works best with 2 to 3 days a week.",seq:["full"]}};
+const SR={muscle:["3 × 10","Rest 60–90s"],strength:["5 × 5","Rest 2–3 min"],endurance:["3 × 15","Rest 30–45s"]};
+function lib(){} /* the exercise library and the plan builder live in library.js and plans.js */
+
+/* calculators */
+/* Calories and macros. Same rules as the server (src/nutrition.js splitMacros): protein is set per kg and depends on the goal,
+   fat is about a quarter of the calories, carbs are what is left, and the three always add back up to the calorie target. */
+const PKG={lose:2.0,maintain:1.6,gain:1.8},GADJ={lose:.85,maintain:1,gain:1.1},KFLOOR=1200;
+function splitMacros(kcal,w,goal){const notes=[];let p=Math.round(w*PKG[goal]);const maxP=Math.floor(kcal*.35/4);
+ if(p>maxP){p=maxP;notes.push('Protein was capped at 35% of your calories.')}
+ let f=Math.max(Math.round(kcal*.25/9),Math.round(w*.6));
+ let c=Math.round((kcal-p*4-f*9)/4);
+ if(c<0){f=Math.max(0,Math.round((kcal-p*4)/9));c=Math.max(0,Math.round((kcal-p*4-f*9)/4));notes.push('Fat was lowered so the numbers fit your calories.')}
+ return{p,f,c,notes}}
+function cal(){const a=+$('age').value,w=+$('wt').value,h=+$('ht').value,sx=$('sex').value==='m',goal=$('cg').value,out=$('calOut');
+ const bad=!(a>=15&&a<=90)?'Enter an age between 15 and 90.':!(w>=30&&w<=300)?'Enter a weight between 30 and 300 kg.':!(h>=120&&h<=230)?'Enter a height between 120 and 230 cm.':'';
+ if(bad){out.innerHTML=`<p class='err' role='alert'>${bad}</p>`;return}
+ const bmr=10*w+6.25*h-5*a+(sx?5:-161),tdee=bmr*+$('act').value;let t=Math.round(tdee*GADJ[goal]);const notes=[];
+ if(t<KFLOOR){t=KFLOOR;notes.push(`Calories were raised to ${KFLOOR}, the lowest we suggest without a doctor or dietitian.`)}
+ const m=splitMacros(t,w,goal),pct=g=>Math.round(g*100/t),pk=Math.round(m.p/w*10)/10;notes.push(...m.notes);
+ out.innerHTML=`<div class="out">${t} kcal</div><p>Estimated daily target (Mifflin–St Jeor${goal==='maintain'?'':goal==='lose'?', 15% deficit':', 10% surplus'})</p><div class="macros"><div><b>${m.p} g</b>Protein<small>${pk} g/kg · ${pct(m.p*4)}%</small></div><div><b>${m.c} g</b>Carbs<small>${pct(m.c*4)}%</small></div><div><b>${m.f} g</b>Fat<small>${pct(m.f*9)}%</small></div></div>${notes.map(n=>`<p class="fine">${n}</p>`).join('')}<p class="fine">Maintenance is about ${Math.round(tdee)} kcal. This is an estimate, not medical advice.</p>`}
+const LIM={'Bench press':10,'Deadlift':5,'Barbell squat':8,'Overhead press':8};
+const STD={m:{'Bench press':[.5,.75,1.25,1.75,2],'Barbell squat':[.75,1.25,1.75,2.25,2.75],'Deadlift':[1,1.5,2,2.5,3],'Overhead press':[.35,.55,.8,1.1,1.4]},
+f:{'Bench press':[.25,.5,.75,1,1.5],'Barbell squat':[.5,.75,1.25,1.5,2],'Deadlift':[.5,1,1.5,2,2.5],'Overhead press':[.2,.35,.5,.75,1]}};
+const LV=['Beginner','Novice','Intermediate','Advanced','Elite'];
+function rmExtra(w,r,e){const lift=$('lex').value,bw=+$('bw').value,sx=$('rsex').value;const R=v=>Math.round(v*10)/10;
+ const br=r===1?w:w*36/(37-r),lo=r===1?w:w*Math.pow(r,.1);
+ let h='';
+ if(r>LIM[lift])h+=`<p class="warn">${r} reps is a rough basis for a ${lift.toLowerCase()} estimate. For a more accurate number, test a heavier set of ${LIM[lift]} reps or fewer.</p>`;
+ h+=`<h4 class="sub">Compare formulas</h4><div class="macros"><div><b>${R(e)} kg</b>Epley</div><div><b>${R(br)} kg</b>Brzycki</div><div><b>${R(lo)} kg</b>Lombardi</div></div><p>Range: ${R(Math.min(e,br,lo))} to ${R(Math.max(e,br,lo))} kg</p>`;
+ if(bw>0&&w>0){const t=STD[sx][lift],q=e/bw;let i=-1;t.forEach((v,k)=>{if(q>=v)i=k});
+  h+=`<h4 class="sub">Your ${lift.toLowerCase()} level: ${i<0?'Untrained':LV[i]}</h4><p>${R(q)}× body weight.${i<4?` To reach ${LV[i+1]}, aim for about ${Math.round(t[i+1]*bw)} kg.`:' You are at the top level.'} A rough guide based on typical ${sx==='m'?'male':'female'} standards.</p>`}
+ return h}
+function rm(){const w=+$('lw').value,r=Math.min(12,Math.max(1,+$('lr').value));const e=r===1?w:w*(1+r/30);
+ $('rmOut').innerHTML=`<div class="out">${Math.round(e*10)/10} kg</div><p>Estimated ${$('lex').value.toLowerCase()} one-rep max (Epley formula)</p><div class="macros">${[90,80,70,60].map(p=>`<div><b>${Math.round(e*p/100)} kg</b>${p}%</div>`).join('')}</div>${rmExtra(w,r,e)}`}
+document.querySelectorAll('#tools input,#tools select').forEach(i=>i.oninput=()=>{cal();rm()});cal();rm();
+
+/* accounts, dashboard, pricing, coaching */
+const escA=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const rupee=n=>'₹'+n.toLocaleString('en-IN');
+const fd=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const wd=s=>s?new Date(s+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'}):'';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TIMES=['7:00 AM','9:00 AM','12:00 PM','5:00 PM','7:00 PM'];
+const COACH=[{id:'a',n:'Aarav Mehta',s:'Strength and muscle building',p:1999,x:['Muscle gain','Strength programs','Barbell lifts']},{id:'b',n:'Simran Kaur',s:'Fat loss and home workouts',p:1799,x:['Fat loss','Home workouts','No-equipment plans']},{id:'c',n:'Rohan Verma',s:'Mobility and injury comebacks',p:1599,x:['Mobility','Injury comebacks','Form correction']},{id:'d',n:'Priya Nair',s:'Yoga and flexibility for desk workers',p:1499,x:['Yoga','Flexibility','Posture and back care']}];
+const TIERS=[{id:'free',n:'Free',p:'₹0',per:'',f:['Weekly plan builder','360 exercises with written how-to','Calculators','Dashboard and workout log']},
+{id:'monthly',n:'Premium monthly',p:'₹499',per:' per month',f:['Everything in Free','All exercise demos unlocked','10% off coaching sessions']},
+{id:'half-yearly',n:'Premium half-yearly',p:'₹2,499',per:' per 6 months',f:['Everything in Premium monthly','Save about 17% over monthly']},
+{id:'yearly',n:'Premium yearly',p:'₹3,999',per:' per year',f:['Everything in Premium monthly','Save about 33% over monthly'],best:1}];
+const RK={free:0,monthly:1,'half-yearly':2,yearly:3};
+let after=null,tt,PB=null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+function dlg(h){$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()}
+function needLogin(fn){if(U())fn();else{after=fn;dlg(authView('login'))}}
+function authView(mode,err){const su=mode==='signup';return`<h3>${su?'Create your account':'Log in'}</h3><div class='tabs'><button type='button' class='chip' aria-pressed='${!su}' data-a='login'>Log in</button><button type='button' class='chip' aria-pressed='${su}' data-a='signup'>Sign up</button></div><form data-f='${mode}'>${su?`<label class='f'>Name<input class='in' name='n' required autocomplete='name'></label>`:''}<label class='f'>Email<input class='in' name='e' type='email' required autocomplete='email'></label><label class='f'>Password (at least 8 characters)<input class='in' name='p' type='password' minlength='8' required autocomplete='${su?'new-password':'current-password'}'></label><p class='err' role='alert'>${err||''}</p><button class='btn' type='submit'>${su?'Create account':'Log in'}</button></form><p class='fine'>Your password is stored only as a salted hash.</p>`}
+function checkoutView(c,bk){const t=bk?{n:'coaching session',p:rupee(bk.a),per:''}:TIERS.find(x=>x.id===c),u=U(),up=u&&u.plan!=='free',e=new Date();c==='yearly'?e.setFullYear(e.getFullYear()+1):e.setMonth(e.getMonth()+(c==='monthly'?1:6));const ed=e.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});return`<h3>Pay for ${bk?'your coaching session':t.n}</h3><p style='margin:0 0 12px'><b>${t.p}</b>${t.per}. Cancel any time from your dashboard.</p><p class='fine' style='margin:0 0 12px'>${bk?`${COACH.find(x=>x.id===bk.c).n} on ${fd(bk.d)} at ${bk.t}. Focus: ${bk.g}. ${bk.o>bk.a?`Price ${rupee(bk.o)}, Premium discount ${rupee(bk.o-bk.a)}, you pay ${rupee(bk.a)}.`:`Price ${rupee(bk.a)}.`} Your session is booked once the payment succeeds.`:up?`Upgrading from ${u.plan}: you pay the full price. Your new plan starts today and runs until ${ed}. The remaining days of your current plan are replaced, not added.`:`Your plan starts today and runs until ${ed}.`}</p><div class='tabs'><button type='button' class='chip' aria-pressed='true' data-a='pm' data-m='upi'>UPI</button><button type='button' class='chip' aria-pressed='false' data-a='pm' data-m='card'>Card</button><button type='button' class='chip' aria-pressed='false' data-a='pm' data-m='bank'>Net banking</button></div><form data-f='pay' data-c='${c}' novalidate><div class='pmp' data-m='upi'><label class='f'>UPI ID<input class='in' name='u' placeholder='name@bank' autocomplete='off'></label></div><div class='pmp' data-m='card' hidden><label class='f'>Name on card<input class='in' name='nm' autocomplete='cc-name'></label><label class='f'>Card number<input class='in' name='cn' inputmode='numeric' placeholder='4242 4242 4242 4242' autocomplete='cc-number'></label><div class='row'><label class='f' style='flex:1'>Expiry<input class='in' name='ex' placeholder='MM/YY' inputmode='numeric'></label><label class='f' style='flex:1'>CVV<input class='in' name='cv' type='password' inputmode='numeric' maxlength='4' autocomplete='cc-csc'></label></div></div><div class='pmp' data-m='bank' hidden><label class='f'>Bank<select name='bk'><option value=''>Choose your bank</option><option>HDFC Bank</option><option>State Bank of India</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra Bank</option></select></label></div><p class='err' id='perr' role='alert'></p><div class='row'><button class='btn hot' type='submit'>Pay ${t.p}</button><button type='button' class='btn ghost' data-a='close'>Not now</button></div></form><p class='fine'>Payments are processed securely by Razorpay. In development mode (no Razorpay keys) nothing is charged.</p>`}
+function receipt(msg,amt,meth,ref){const n=new Date();return`<div class='ok'><svg viewBox='0 0 52 52' width='64' height='64' aria-hidden='true'><circle cx='26' cy='26' r='24' fill='#17803f'/><path d='M15 27l8 8 14-16' fill='none' stroke='#fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></svg><h3>Payment successful</h3></div><p>${msg}</p><dl class='rc'><dt>Amount paid</dt><dd>${amt}</dd><dt>Date</dt><dd>${n.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</dd><dt>Time</dt><dd>${n.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</dd><dt>Method</dt><dd>${meth}</dd><dt>Reference</dt><dd>${ref}</dd></dl><button class='btn' data-a='close'>Done</button>`}
+function payNow(form,d){const m=$('dlg').dataset.pm||'upi',c=form.dataset.c,bk=c==='book'?PB:null,t=bk?{n:'coaching session',p:rupee(bk.a)}:TIERS.find(x=>x.id===c),amt=+t.p.replace(/\D/g,''),err=$('perr'),L={upi:'UPI',card:'Card',bank:'Net banking'};let bad='';
+ if(m==='upi'&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test((d.u||'').trim()))bad='Enter a valid UPI ID, like name@bank.';
+ if(m==='card'){const n=(d.cn||'').replace(/\s/g,''),ex=d.ex||'';let s=0;[...n].reverse().forEach((ch,i)=>{let v=+ch;if(i%2){v*=2;if(v>9)v-=9}s+=v});
+  if(!(d.nm||'').trim())bad='Enter the name on the card.';
+  else if(n.length!==16||s%10)bad='Enter a valid 16-digit card number.';
+  else if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(ex)||new Date(2000+ +ex.slice(3),+ex.slice(0,2))<=new Date())bad='Enter a valid, unexpired date as MM/YY.';
+  else if(!/^\d{3,4}$/.test(d.cv||''))bad='Enter the 3 or 4 digit CVV.'}
+ if(m==='bank'&&!d.bk)bad='Choose your bank.';
+ if(bad){err.textContent=bad;return}
+ const u=U(),btn=form.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Processing payment...';err.textContent='';
+ setTimeout(()=>{if(bk){const ref='RW'+Math.random().toString(36).slice(2,8).toUpperCase();u.bookings.push({c:bk.c,d:bk.d,t:bk.t,g:bk.g,paid:rupee(bk.a),ref});PB=null;store.set();render();dlg(receipt(`Your session with ${COACH.find(x=>x.id===bk.c).n} is booked for ${fd(bk.d)} at ${bk.t}.`,rupee(bk.a),L[m],ref));toast('Session booked.');return}const r=new Date(),f=x=>x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});c==='yearly'?r.setFullYear(r.getFullYear()+1):r.setMonth(r.getMonth()+(c==='monthly'?1:6));
+  const ref='RW'+Math.random().toString(36).slice(2,8).toUpperCase();const was=u.plan;u.plan=c;u.renew=f(r);u.start=f(new Date());u.pay={a:rupee(amt),m:L[m],d:f(new Date()),ref};store.set();render();
+  dlg(receipt(`${t.n} is now active${was!=='free'?`, replacing your ${was} plan`:''}. It started today and runs until ${u.renew}.`,u.pay.a,L[m],ref));toast('Premium unlocked.')},1600)}
+$('dlg').addEventListener('input',e=>{const n=e.target.name;if(n==='cn')e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();if(n==='ex'){let v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v}});
+$('dlg').addEventListener('click',e=>{const d=$('dlg'),r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()});
+$('dlg').addEventListener('close',()=>{after=null});
+$('dlg').addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f,d=Object.fromEntries(new FormData(e.target));
+ if(f==='editlog'){const u=U(),i=+e.target.dataset.i,m=Math.round(+d.m),er=logErr(u,d.d,m,i);if(er){$('eerr').textContent=er;return}const t=wtName(d.t);if(t.length<2){$('eerr').textContent='Type what you did.';return}u.logs[i]={d:d.d,t,m};store.set();$('dlg').close();render();toast('Workout updated.');return}
+ if(f==='resched'){const u=U(),i=+e.target.dataset.i,b=u.bookings[i];let er='';if(!d.d)er='Pick a date.';else if(d.d<ymd(new Date()))er='Choose today or a future date.';else if(u.bookings.some((x,k)=>k!==i&&x.c===b.c&&x.d===d.d&&x.t===d.t))er='You already booked that slot. Pick another time.';if(er){$('eerr').textContent=er;return}b.d=d.d;b.t=d.t;store.set();$('dlg').close();render();toast('Session rescheduled.');return}
+ if(f==='pay'){payNow(e.target,d);return}
+ const em=(d.e||'').trim().toLowerCase();
+ if(f==='signup'){if(DB.users[em])return dlg(authView('signup','An account with this email already exists. Log in instead.'));DB.users[em]={name:d.n.trim(),plan:'free',renew:'',logs:[],saved:null,bookings:[]}}
+ else if(!DB.users[em])return dlg(authView('login','No account found for this email. Sign up first.'));
+ DB.cur=em;store.set();$('dlg').close();render();toast(f==='signup'?'Account created. Welcome!':'Logged in.');if(after){const a=after;after=null;a()}});
+function book(){const c=COACH.find(x=>x.id===$('cc').value),d=$('cd').value,t=$('ct').value,u=U(),m=$('bmsg');
+ if(!d){m.textContent='Pick a date for your session.';return}
+ if(d<ymd(new Date())){m.textContent='Choose today or a future date.';return}
+ if(u.bookings.some(b=>b.c===c.id&&b.d===d&&b.t===t)){m.textContent='You already booked that slot. Pick another time.';return}
+ m.textContent='';PB={c:c.id,d,t,g:$('cg2').value,a:prem()?Math.round(c.p*.9):c.p,o:c.p};$('dlg').dataset.pm='upi';dlg(checkoutView('book',PB))}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
+ if(a==='login'||a==='signup')dlg(authView(a));
+ else if(a==='pm'){const m=el.dataset.m;$('dlg').dataset.pm=m;document.querySelectorAll('#dlg [data-a=pm]').forEach(b=>b.setAttribute('aria-pressed',b===el));document.querySelectorAll('#dlg .pmp').forEach(p=>p.hidden=p.dataset.m!==m);$('perr').textContent=''}
+ else if(a==='close')$('dlg').close();
+ else if(a==='logout'){DB.cur=null;store.set();render();toast('Logged out.')}
+ else if(a==='go'){const t=el.dataset.t,m={plan:'/plan',library:'/exercises',pricing:'/pricing',coaching:'/coaching',dashboard:'/dashboard',previews:'/templates'};if(m[t]&&window.RWnav)RWnav.go(m[t]);else $(t).scrollIntoView()}
+ else if(a==='sub')needLogin(()=>{if(RK[U().plan]>=RK[el.dataset.c]){toast('You already have this plan or a higher one.');return}$('dlg').dataset.pm='upi';dlg(checkoutView(el.dataset.c))});
+ else if(a==='cancel')dlg(`<h3>Cancel Premium?</h3><p>You will lose access to exercise demos and the coaching discount.</p><div class='row'><button class='btn' data-a='close'>Keep Premium</button><button class='btn ghost' data-a='cancel2'>Cancel subscription</button></div>`);
+ else if(a==='cancel2'){const u=U();u.plan='free';u.renew='';store.set();$('dlg').close();render();toast('Subscription cancelled.')}
+ else if(a==='save')needLogin(()=>{U().saved={html:$('planOut').innerHTML,split:$('split').selectedOptions[0].text,goal:$('goal').selectedOptions[0].text,days:$('days').value};store.set();render();toast('Plan saved to your dashboard.')});
+ else if(a==='sample'){const u=U(),n=new Date();for(let i=0;i<84;i++){if(Math.random()<.45){const d=new Date(n);d.setDate(n.getDate()-i);u.logs.push({d:ymd(d),m:20+Math.floor(Math.random()*60),t:WT[Math.floor(Math.random()*WT.length)]})}}store.set();render();toast('Sample workouts added so you can preview the charts.')}
+ else if(a==='log'){const u=U(),d=$('ld').value,m=Math.round(+$('lm').value),er=logErr(u,d,m,-1);if(er){$('lmsg').textContent=er;return}
+  const t=wtName($('lt').value);if(t.length<2){$('lmsg').textContent='Choose or type what you did, for example Running or Badminton.';return}u.logs.push({d,t,m});store.set();SD=d;WK=Math.max(-52,Math.min(52,weekOf(d)));render();toast(d>ymd(new Date())?`Planned ${m} minutes for ${fd(d)}.`:`Logged ${m} minutes on ${fd(d)}.`)}
+ else if(a==='wk'){const L=RM==='28d'?13:52;WK=el.dataset.d==='0'?0:Math.max(-L,Math.min(L,WK+(+el.dataset.d)));SD=null;YR=null;render()}
+ else if(a==='yr'){YR=Math.max(2000,Math.min(2100,YSHOWN+(+el.dataset.d)));render()}
+ else if(a==='rm'){RM=el.dataset.m;WK=0;SD=null;YR=null;render()}
+ else if(a==='day'){SD=el.dataset.k;YR=null;render()}
+ else if(a==='addday'){$('ld').value=el.dataset.k;$('ldw').textContent='Logging for: '+wd(el.dataset.k);$('lm').scrollIntoView({block:'center'});$('lm').focus()}
+ else if(a==='clearday'){const k=el.dataset.k,n=U().logs.filter(x=>x.d===k).length;dlg(`<h3>Remove all workouts?</h3><p>This removes ${n} workout${n>1?'s':''} on ${wd(k)}. Your charts will update.</p><div class='row'><button class='btn hot' data-a='clearday2' data-k='${k}'>Remove them</button><button class='btn ghost' data-a='close'>Keep them</button></div>`)}
+ else if(a==='clearday2'){const u=U(),k=el.dataset.k;let rs=u.rs||0;u.logs.forEach((x,i)=>{if(x.d===k&&i<(u.rs||0))rs--});u.logs=u.logs.filter(x=>x.d!==k);u.rs=Math.max(0,rs);store.set();$('dlg').close();render();toast('Workouts removed for that day.')}
+ else if(a==='all'){ALL=!ALL;render()}
+ else if(a==='ldset'){const d=new Date();d.setDate(d.getDate()-(+el.dataset.o));goDay(ymd(d))}
+ else if(a==='rmplan'){U().saved=null;store.set();render();toast('Saved plan removed.')}
+ else if(a==='editlog'){const i=+el.dataset.i,x=U().logs[i];dlg(`<h3>Edit workout</h3><form data-f='editlog' data-i='${i}'><label class='f'>Date<input class='in' name='d' type='date' value='${x.d}' required></label><label class='f'>Minutes<input class='in' name='m' type='number' min='1' max='1440' value='${x.m}' required></label><label class='f'>Type<input class='in' name='t' list='wtl2' value='${escA(x.t)}' maxlength='30' required autocomplete='off'></label><datalist id='wtl2'>${WT.map(t=>`<option value='${escA(t)}'>`).join('')}</datalist><p class='err' id='eerr' role='alert'></p><div class='row'><button class='btn' type='submit'>Save changes</button><button type='button' class='btn ghost' data-a='close'>Cancel</button></div></form>`)}
+ else if(a==='resched'){const i=+el.dataset.i,b=U().bookings[i];dlg(`<h3>Reschedule session</h3><p class='fine' style='margin:0 0 12px'>${COACH.find(x=>x.id===b.c).n}. Changing the date or time needs no extra payment.</p><form data-f='resched' data-i='${i}'><label class='f'>Date<input class='in' name='d' type='date' value='${b.d}' min='${ymd(new Date())}' required></label><label class='f'>Time<select class='in' name='t'>${TIMES.map(t=>`<option ${t===b.t?'selected':''}>${t}</option>`).join('')}</select></label><p class='err' id='eerr' role='alert'></p><div class='row'><button class='btn' type='submit'>Save changes</button><button type='button' class='btn ghost' data-a='close'>Cancel</button></div></form>`)}
+ else if(a==='unlog'){const u=U(),i=+el.dataset.i;u.logs.splice(i,1);if(i<(u.rs||0))u.rs--;store.set();render();toast('Workout removed.')}
+ else if(a==='clear'){const u=U();u.rs=u.logs.length;store.set();render();toast('Recent list cleared. Your charts keep all your data.')}
+ else if(a==='goal'){const v=el.dataset.v?+el.dataset.v:Math.round(+$('gl').value);if(!(v>=10&&v<=3000)){$('gmsg').textContent='Enter a goal between 10 and 3,000 minutes a week.';return}U().goal=v;store.set();render();toast('Weekly goal set to '+v+' minutes.')}
+ else if(a==='pick'){window.RWM&&RWM.pick(el.dataset.id);$('book').scrollIntoView()}
+ else if(a==='book')needLogin(book);
+ else if(a==='unbook'){U().bookings.splice(+el.dataset.i,1);store.set();render();toast('Session cancelled.')}});
+function sess(){const u=U();if(!u)return`<p class='fine'>Log in to see your booked sessions.</p>`;if(!u.bookings.length)return`<p class='fine'>No sessions booked yet.</p>`;return u.bookings.map((b,i)=>`<div class='sess'><span><b>${COACH.find(x=>x.id===b.c).n}</b> on ${fd(b.d)} at ${b.t}. Focus: ${b.g}.${b.m?` <a href='${b.m}' target='_blank' rel='noopener'>Join video call</a>.`:''}${b.paid?` Paid ${b.paid} (ref ${b.ref}).`:''}</span>${!b.s||['pending','confirmed'].includes(b.s)?`<span><button class='chip' data-a='resched' data-i='${i}'>Reschedule</button> <button class='chip' data-a='unbook' data-i='${i}'>Cancel</button></span>`:`<span class='muted'>${String(b.s).replace('_','-')}</span>`}</div>`).join('')}
+function coaches(){$('coachCards').innerHTML=COACH.map(c=>`<div class='card'><h3 style='font-size:22px'>${c.n}</h3><p style='color:var(--mute);margin:6px 0 12px'>${c.s}</p><p style='margin:0 0 6px;font-weight:700'>Expert at</p><div style='margin-bottom:8px'>${c.x.map(t=>`<span class='tag'>${t}</span>`).join('')}</div><p style='margin:0 0 12px'>${prem()?`<s style='color:var(--mute)'>${rupee(c.p)}</s> <b>${rupee(Math.round(c.p*(1-RWM.disc()/100)))}</b> per session <span class='badge pro'>${RWM.disc()}% off</span><br><small style='color:var(--mute)'>You save ${rupee(c.p-Math.round(c.p*(1-RWM.disc()/100)))}</small>`:`<b>${rupee(c.p)}</b> per session<br><small style='color:var(--mute)'>Pro members pay ${rupee(Math.round(c.p*(1-RWM.disc()/100)))}</small>`}</p><button class='btn ghost' data-a='pick' data-id='${c.id}'>Choose coach</button></div>`).join('');$('sessions').innerHTML=sess()}
+function pricing(){const cur=U()?U().plan:null;$('tiers').innerHTML=TIERS.map(t=>{let b='';if(t.id==='free')b=!cur?`<button class='btn ghost' data-a='signup'>Create free account</button>`:cur==='free'?`<button class='btn ghost' disabled>Your current plan</button>`:'';else b=cur===t.id?`<button class='btn ghost' disabled>Your current plan</button>`:RK[cur]>RK[t.id]?`<p class='fine'>You are on a higher plan.</p>`:`<button class='btn ${t.best?'hot':''}' data-a='sub' data-c='${t.id}'>${cur&&cur!=='free'?'Upgrade to this plan':'Subscribe'}</button>`;return`<div class='card tier ${t.best?'best':''}'><h3 style='font-size:22px'>${t.n}</h3><div class='price'>${t.p}<small>${t.per}</small></div><ul>${t.f.map(f=>`<li>${f}</li>`).join('')}</ul>${b}</div>`}).join('')}
+const WG=[['Strength',['Strength','Weightlifting','Bodyweight','Calisthenics','Powerlifting','Bodybuilding','Kettlebell','Functional training','Resistance bands']],['Cardio',['Cardio','Running','Jogging','Walking','Brisk walking','Cycling','Swimming','Elliptical','Rowing','Stair climbing','Skipping rope','Treadmill','Hiking','Trekking','Aerobics','Zumba','Dance']],['HIIT',['HIIT','CrossFit','Circuit training','Tabata','Boot camp']],['Mind & mobility',['Yoga','Pilates','Stretching','Mobility','Meditation','Tai chi','Surya namaskar']],['Sports',['Football','Cricket','Badminton','Tennis','Table tennis','Basketball','Volleyball','Boxing','Martial arts','Kabaddi','Hockey','Squash','Skating','Rock climbing','Golf']],['Other',['Other']]];
+const BK=WG.map(g=>g[0]),WT=WG.flatMap(g=>g[1]),WC=['var(--brand)','var(--hot)','#c99700','#17803f','#2a8fb5','#8a90a6'],TB={};WG.forEach(([b,l])=>l.forEach(t=>TB[t.toLowerCase()]=b));
+const bk=t=>TB[String(t||'').toLowerCase()]||'Other',wtName=t=>{const s=String(t||'').replace(/[<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);return WT.find(x=>x.toLowerCase()===s.toLowerCase())||s};
+const QDEF=['Strength','Cardio','Yoga','HIIT','Running','Walking','Cycling','Swimming','Football'];
+function quickTypes(u){const c={};(u.logs||[]).slice(-60).forEach(x=>{if(x.t&&x.t!=='Other')c[x.t]=(c[x.t]||0)+1});const r=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,9);QDEF.forEach(t=>{if(r.length<9&&!r.includes(t))r.push(t)});return r}
+let ALL=false,WK=0,RM='week',SD=null,YR=null,YSHOWN=0,DR={m:45,t:'Strength'};
+function weekOf(k){if(RM==='week'){const m=x=>{const d=new Date(x+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return d};return Math.round((m(k)-m(ymd(new Date())))/6048e5)}
+ const N=RM==='28d'?28:7,df=Math.round((new Date(k+'T12:00')-new Date(ymd(new Date())+'T12:00'))/864e5);return Math.ceil(df/N)||0}
+function goDay(k){SD=k;YR=null;WK=Math.max(-52,Math.min(52,weekOf(k)));render()}
+function dayPanel(u,sd){const r=u.logs.map((x,i)=>({x,i})).filter(o=>o.x.d===sd),tot=r.reduce((s,o)=>s+o.x.m,0);
+ const row=({x,i})=>`<div class='sess'><span>${x.m} min, ${esc(x.t||'Other')}</span><span><button class='chip' data-a='editlog' data-i='${i}'>Edit</button> <button class='chip' data-a='unlog' data-i='${i}'>Remove</button></span></div>`;
+ const list=r.length?r.slice(0,3).map(row).join('')+(r.length>3?`<details class='dm'><summary>Show ${r.length-3} more workout${r.length>4?'s':''}</summary>${r.slice(3).map(row).join('')}</details>`:''):`<p class='fine'>No workouts on this day.</p>`;
+ return`<div style='margin-top:14px'><h4 class='sub' style='margin-top:0'>${wd(sd)}</h4><p class='fine' style='margin:0 0 6px'>${tot} of 1,440 minutes logged. Tap a bar to pick another day; the Add workout panel fills in that date for you.</p>${list}<div class='row' style='margin-top:10px'><button class='chip' data-a='addday' data-k='${sd}'>Add workout on this day</button>${r.length?`<button class='chip' data-a='clearday' data-k='${sd}'>Remove all on this day</button>`:''}</div></div>`}
+function logErr(u,d,m,skip){const o=new Date(),f=new Date();o.setFullYear(o.getFullYear()-1);f.setFullYear(f.getFullYear()+1);
+ const used=u.logs.reduce((s,x,i)=>s+(x.d===d&&i!==skip?x.m:0),0);
+ if(!d)return'Pick the date of your workout.';
+ if(d>ymd(f))return'You can plan workouts up to one year ahead.';
+ if(d<ymd(o))return'You can log workouts up to one year back.';
+ if(!(m>=1))return'Enter the minutes you trained (at least 1).';
+ if(used+m>1440)return`A day has only 24 hours. You already logged ${used} minutes on ${fd(d)}, so you can add up to ${1440-used} more.`;
+ return''}
+function allw(u){const r=u.logs.map((x,i)=>({x,i})).sort((a,b)=>b.x.d.localeCompare(a.x.d)||b.i-a.i);return`<div style='max-height:320px;overflow:auto;margin-top:8px'>${r.map(({x,i})=>`<div class='sess'><span><b>${fd(x.d)}</b>: ${x.m} min, ${esc(x.t||'Other')}</span><span><button class='chip' data-a='editlog' data-i='${i}'>Edit</button> <button class='chip' data-a='unlog' data-i='${i}'>Remove</button></span></div>`).join('')}</div>`}
+function recent(u){if(!u.logs.length)return'';const rs=u.rs||0,r=u.logs.map((x,i)=>({x,i})).filter(o=>o.i>=rs).reverse().slice(0,5),td=ymd(new Date());
+ let h=`<h4 class='sub'>Recent workouts</h4>`;
+ h+=r.length?r.map(({x,i})=>`<div class='sess'><span><b>${fd(x.d)}</b>${x.d>td?' (planned)':''}: ${x.m} min, ${esc(x.t||'Other')}</span><span><button class='chip' data-a='editlog' data-i='${i}'>Edit</button> <button class='chip' data-a='unlog' data-i='${i}'>Remove</button></span></div>`).join(''):`<p class='fine'>Your recent list is empty. New workouts you log will show here.</p>`;
+ return h+`<div class='row' style='margin-top:10px'>${r.length?`<button class='chip' data-a='clear'>Clear recent list</button>`:''}<button class='chip' data-a='all'>${ALL?'Hide':'Show'} all workouts</button></div><p class='fine'>Shows your last 5 logged workouts. You can log as many as you like. Clearing only empties this list; your charts and streak keep all your data. Use Edit to fix a date, minutes or type.</p>${ALL?allw(u):''}`}
+function charts(u,days,today){
+ const base=days[6].k>ymd(today)?new Date(today):new Date(days[6].k+'T12:00'),dOff=n=>{const d=new Date(base);d.setDate(base.getDate()-n);return d};
+ const N=days.length,wa=days[0].k,wb=days[N-1].k,wl=u.logs.filter(x=>x.d>=wa&&x.d<=wb);
+ const tw=wl.reduce((s,x)=>s+x.m,0),G0=u.goal||150,G=Math.round(G0*N/7),pc=Math.min(1,tw/G),C=2*Math.PI*46;
+ const ring=`<svg viewBox='0 0 120 120' width='140' height='140' role='img' aria-label='${tw} of ${G} weekly minutes'><circle cx='60' cy='60' r='46' fill='none' stroke='var(--line)' stroke-width='12'/><circle cx='60' cy='60' r='46' fill='none' stroke='${pc>=1?'#17803f':'var(--brand)'}' stroke-width='12' stroke-linecap='round' stroke-dasharray='${(C*pc).toFixed(1)} ${C.toFixed(1)}' transform='rotate(-90 60 60)'/><text x='60' y='58' text-anchor='middle' font-size='22' font-weight='800' fill='currentColor'>${Math.round(pc*100)}%</text><text x='60' y='76' text-anchor='middle' font-size='11' fill='var(--mute)'>${tw} / ${G} min</text></svg>`;
+ const by=BK.map(t=>wl.filter(x=>bk(x.t)===t).reduce((s,x)=>s+x.m,0)),den=Math.max(G,tw),R=40,CC=2*Math.PI*R;let off=0;
+ const seg=(v,col)=>{const l=CC*v/den,s=v?`<circle cx='60' cy='60' r='${R}' fill='none' stroke='${col}' stroke-width='20' stroke-dasharray='${l.toFixed(1)} ${(CC-l).toFixed(1)}' stroke-dashoffset='${(-off).toFixed(1)}' transform='rotate(-90 60 60)'/>`:'';off+=l;return s};
+ const donut=`<svg viewBox='0 0 120 120' width='140' height='140' role='img' aria-label='${Math.round(100*tw/G)}% of the weekly goal done'><circle cx='60' cy='60' r='${R}' fill='none' stroke='var(--line)' stroke-width='20'/>${by.map((v,i)=>seg(v,WC[i])).join('')}<text x='60' y='58' text-anchor='middle' font-size='20' font-weight='800' fill='currentColor'>${Math.round(100*tw/G)}%</text><text x='60' y='74' text-anchor='middle' font-size='10' fill='var(--mute)'>of goal</text></svg>`;
+ const leg=by.map((v,i)=>v?`<li><i style='background:${WC[i]}'></i>${BK[i]}: ${v} min (${Math.round(100*v/G)}%)</li>`:'').join('')+`<li><i style='background:var(--line)'></i>${tw>=G?'Goal reached':'Remaining: '+(G-tw)+' min'}</li>`;
+ const dm={};u.logs.forEach(x=>dm[x.d]=(dm[x.d]||0)+x.m);
+ const D=days.map(d=>d.m),mxd=Math.max(60,...D),sx=N>1?280/(N-1):0,pts=D.map((v,k)=>[10+Math.round(k*sx),Math.round(100-(v/mxd)*80)]),ps=pts.map(p=>p.join(',')).join(' ');
+ const line=`<svg viewBox='0 0 300 130' width='100%' role='img' aria-label='Minutes per day, ${N} days'><polygon points='10,100 ${ps} 290,100' fill='var(--brand)' opacity='.15'/><polyline points='${ps}' fill='none' stroke='var(--brand)' stroke-width='2.5' stroke-linejoin='round'/>${pts.map((p,k)=>`<circle cx='${p[0]}' cy='${p[1]}' r='${D[k]?(N>7?3:4):2}' fill='var(--brand)'><title>${fd(days[k].k)}: ${D[k]} min</title></circle>`).join('')}<text x='10' y='12' font-size='10' fill='var(--mute)'>${mxd} min</text><text x='10' y='122' font-size='10' fill='var(--mute)'>${fd(wa)}</text><text x='290' y='122' font-size='10' text-anchor='end' fill='var(--mute)'>${fd(wb)}</text></svg>`;
+ const td=ymd(today),YV=YR||+wb.slice(0,4);YSHOWN=YV;
+ const mt=MN.map((_,mi)=>{const pr=YV+'-'+String(mi+1).padStart(2,'0');let t=0,dd=0;for(const k in dm)if(k.startsWith(pr)&&k<=td){t+=dm[k];dd++}return{t,dd}}),mxm=Math.max(60,...mt.map(x=>x.t));
+ const cal=MN.map((nm,mi)=>{const n=new Date(YV,mi+1,0).getDate(),off=(new Date(YV,mi,1).getDay()+6)%7,cs=[...Array(off)].map(()=>`<span class='hc' style='visibility:hidden'></span>`);
+  for(let d=1;d<=n;d++){const k=YV+'-'+String(mi+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),m=dm[k]||0,fu=k>td;cs.push(`<span class='hc${m&&!fu?' l'+(m<20?1:m<45?2:m<75?3:m<120?4:5):''}${m&&fu?' pl':''}${k>=wa&&k<=wb?' sel':''}' title='${fd(k)}: ${m} min${fu&&m?' (planned)':''}'>${d}</span>`)}
+  return`<div><h4 class='sub' style='margin:0 0 4px;font-size:14px'>${nm} ${YV}</h4><p class='fine' style='margin:0 0 6px'>${mt[mi].dd} day${mt[mi].dd===1?'':'s'} logged, ${mt[mi].t} min</p><div class='mcal'>${cs.join('')}</div></div>`}).join('');
+ const yc=`<div class='row' style='align-items:center;margin-bottom:8px'><button class='chip' data-a='yr' data-d='-1'>&lsaquo; ${YV-1}</button><b>${YV}</b><button class='chip' data-a='yr' data-d='1'>${YV+1} &rsaquo;</button><span class='fine' style='margin:0 0 0 auto'>${mt.reduce((s,x)=>s+x.dd,0)} days logged in ${YV}</span></div><div class='bars dense'>${mt.map((x,mi)=>`<div class='bcol' title='${MN[mi]} ${YV}: ${x.t} min on ${x.dd} days'><i style='height:${Math.round(x.t/mxm*80)}px'></i>${MN[mi]}</div>`).join('')}</div><div class='mgrid'>${cal}</div>`;
+ return`<p class='fine' style='margin:0 0 8px'>The charts below show ${fd(wa)} to ${fd(wb)}.</p><div class='charts'><div class='card'><h3>Goal progress</h3><p class='fine' style='margin:0 0 8px'>Goal: ${G} minutes for these ${N} days${N>7?` (${G0} a week)`:''}</p><div class='cc'>${ring}</div><div class='row' style='margin-top:12px;align-items:end'><label class='f'>Weekly goal (minutes)<input class='in' id='gl' type='number' min='10' max='3000' value='${G0}' style='width:130px'></label><button class='btn ghost sm' data-a='goal'>Set goal</button></div><div class='row' style='margin-top:10px'>${[100,150,200,300].map(v=>`<button class='chip' data-a='goal' data-v='${v}' aria-pressed='${G0===v}'>${v} min</button>`).join('')}</div><p class='err' id='gmsg' role='alert'></p></div><div class='card'><h3>Workout types</h3><div class='cc'>${donut}<ul class='lg'>${leg}</ul></div></div><div class='card'><h3>Trend: ${N} days ending ${fd(wb)}</h3>${line}</div><div class='card' style='grid-column:1/-1'><h3>Activity by month</h3>${yc}<div class='lgd row' style='margin-top:6px;align-items:center;gap:6px'><span class='fine' style='margin:0'>Less</span>${[1,2,3,4,5].map(l=>`<span class='hc l${l}'></span>`).join('')}<span class='fine' style='margin:0'>More</span></div><p class='fine'>Each square is a day. Any logged workout colours it, and darker means more minutes. Dashed squares are planned days; they count once the day arrives. The orange outline marks the period you are viewing. Rows run Monday to Sunday.</p></div></div>`}
+function dash(){const u=U(),el=$('dashBody');
+ if(!u){el.innerHTML=`<div class='card'><h3 style='font-size:24px'>Log in to see your dashboard</h3><p class='lead' style='margin:8px 0 16px'>Your plan, workout log, saved weekly plan and coaching sessions live here.</p><div class='row'><button class='btn' data-a='login'>Log in</button><button class='btn ghost' data-a='signup'>Create account</button></div></div>`;return}
+ const today=new Date(),N=RM==='28d'?28:7,endD=new Date(today);
+ if(RM==='week'){endD.setDate(today.getDate()-(today.getDay()+6)%7+7*WK+6)}else{endD.setDate(today.getDate()+N*WK)}
+ const days=[...Array(N)].map((_,i)=>{const d=new Date(endD);d.setDate(endD.getDate()-(N-1-i));const k=ymd(d);return{k,l:N>7?String(d.getDate()):d.toLocaleDateString('en',{weekday:'short'}),m:u.logs.filter(x=>x.d===k).reduce((s,x)=>s+x.m,0)}});
+ const sd=SD&&days.some(d=>d.k===SD)?SD:(days.some(d=>d.k===ymd(today))?ymd(today):(days[0].k>ymd(today)?days[0].k:days[N-1].k));
+ const mx=Math.max(30,...days.map(d=>d.m)),mq=u.logs.filter(x=>x.d.slice(0,7)===ymd(today).slice(0,7)&&x.d<=ymd(today)),mm=mq.reduce((s,x)=>s+x.m,0),md=new Set(mq.map(x=>x.d)).size,pm=days.reduce((s,d)=>s+d.m,0),wk=days.filter(d=>d.m&&d.k<=ymd(today)).length,tot=u.logs.reduce((s,x)=>s+x.m,0),pro=u.plan!=='free';
+ let bs=0,run=0;days.forEach(d=>{if(d.m&&d.k<=ymd(today)){run++;bs=Math.max(bs,run)}else run=0});let st=0;const dd=new Date(today);if(!u.logs.some(x=>x.d===ymd(dd)))dd.setDate(dd.getDate()-1);while(u.logs.some(x=>x.d===ymd(dd))){st++;dd.setDate(dd.getDate()-1)}
+ const s=u.saved,ch=charts(u,days,today);
+ el.innerHTML=`<div class='card' style='margin-bottom:14px'><div class='row' style='justify-content:space-between;align-items:center'><div><h3 style='font-size:26px'>${window.RW?RW.greet():'Welcome back'}, ${esc(u.name)}</h3><p style='margin:6px 0 0;color:var(--mute)'>Current plan: <span class='badge ${pro?'pro':''}'>${pro?(u.membership?u.membership.label:'Pro'):'Free'}</span>${pro?` ${u.membership&&u.membership.status==='cancelled'?'Access until':u.membership&&u.membership.autoRenew?'Renews on':'Paid until'} ${u.renew}.${u.pay?` Last payment: ${u.pay.a} by ${u.pay.m} on ${u.pay.d}.`:''}`:''}</p></div>${pro?`<button class='btn ghost' data-a='cancel'>Cancel subscription</button>`:`<button class='btn hot' data-a='go' data-t='pricing'>Upgrade to Pro</button>`}</div></div>
+<div class='stats'><div class='card stat'><b>${wk} of ${N}</b>Active days in the period</div><div class='card stat'><b>${bs}</b>Longest streak in the period</div><div class='card stat'><b>${st}</b>Current day streak</div><div class='card stat'><b>${pm}</b>Minutes in the period</div><div class='card stat'><b>${mm}</b>Minutes in ${MN[today.getMonth()]} ${today.getFullYear()}<br><small>${md} day${md===1?'':'s'} logged this month</small></div></div>
+<div class='card' style='margin-bottom:14px'><h3 style='font-size:20px'>${RM==='week'?(WK===0?'This week':WK===-1?'Last week':WK===1?'Next week':'Week'):N+' days'+(WK===0?' up to today':'')}: ${fd(days[0].k)} to ${fd(days[N-1].k)}</h3><div class='row' style='margin:10px 0'><button class='chip' data-a='rm' data-m='week' aria-pressed='${RM==='week'}'>Week</button><button class='chip' data-a='rm' data-m='7d' aria-pressed='${RM==='7d'}'>Last 7 days</button><button class='chip' data-a='rm' data-m='28d' aria-pressed='${RM==='28d'}'>Last 28 days</button><span style='flex:1'></span><button class='chip' data-a='wk' data-d='-1'>&lsaquo; Previous</button><button class='chip' data-a='wk' data-d='0'>${RM==='week'?'This week':'Latest'}</button><button class='chip' data-a='wk' data-d='1'>Next &rsaquo;</button></div><div class='tr-grid'><div class='tr-main'><div class='bars${N>7?' dense':''}'>${days.map(d=>`<button type='button' class='bcol${d.k===sd?' on':''}' data-a='day' data-k='${d.k}' title='${fd(d.k)}: ${d.m} min'><i style='height:${Math.round(d.m/mx*100)}px'></i>${d.l}<small>${d.m||''}</small></button>`).join('')}</div>${dayPanel(u,sd)}</div><aside class='logpanel' aria-label='Add a workout'><div class='lp-head'><span class='lp-ic' aria-hidden='true'>+</span><div><h4>Add workout</h4><p class='fine'>Past, today or planned</p></div></div>
+<label class='f'>Date<input class='in' id='ld' type='date' value='${sd}' max='${ymd(new Date(today.getFullYear()+1,today.getMonth(),today.getDate()))}' min='${ymd(new Date(today.getFullYear()-1,today.getMonth(),today.getDate()))}'></label>
+<div class='lp-quick'><button type='button' class='chip' data-a='ldset' data-o='0'>Today</button><button type='button' class='chip' data-a='ldset' data-o='1'>Yesterday</button><span class='fine' id='ldw'>Logging for: ${wd(sd)}</span></div>
+<label class='f'>Minutes<input class='in' id='lm' type='number' value='${DR.m}' min='1' max='1440' inputmode='numeric'></label>
+<div class='lp-quick' role='group' aria-label='Quick minutes'>${[15,30,45,60,90].map(v=>`<button type='button' class='chip' data-lg='min' data-v='${v}' aria-pressed='${+DR.m===v}'>${v}</button>`).join('')}</div>
+<span class='f' id='ltl'>What did you do?</span>
+<div class='lp-types' role='group' aria-label='Workout type'>${quickTypes(u).map((t,i)=>`<button type='button' class='lt t${i%6}' data-lg='type' data-v='${escA(t)}' aria-pressed='${t===DR.t}'>${esc(t)}</button>`).join('')}</div>
+<label class='f' for='lt'>Not listed? Search ${WT.length}+ activities or type your own<input class='in' id='lt' list='wtl' value='${escA(DR.t)}' maxlength='30' placeholder='e.g. Badminton, Skipping, Padel' autocomplete='off'></label><datalist id='wtl'>${WT.map(t=>`<option value='${escA(t)}'>`).join('')}</datalist>
+<button class='btn hot wide' data-a='log'>Log workout</button>${u.logs.length<3?`<button class='btn ghost wide' data-a='sample'>Add sample data</button>`:''}
+<p class='err' id='lmsg' role='alert'></p><p class='fine'>Up to 24 hours (1,440 minutes) per day. Tap a bar to pick a day, then edit or remove its workouts in the list beside it.</p></aside></div></div>
+${ch}
+<div class='card' style='margin-bottom:14px'><h3 style='font-size:20px'>My weekly plan</h3>${s?`<p style='color:var(--mute)'>${s.split}, ${s.days} days a week. Goal: ${s.goal}.</p><div class='plan'>${s.html}</div><div class='row' style='margin-top:14px'><button class='chip' data-a='rmplan'>Remove saved plan</button></div>`:`<p class='fine'>No saved plan yet. Build one and press Save to my dashboard.</p><button class='btn ghost' data-a='go' data-t='plan'>Build a plan</button>`}</div>
+<div class='card'><h3 style='font-size:20px'>Upcoming coaching sessions</h3>${sess()}</div>`}
+function render(){const u=U();$('authBox').innerHTML=u?`<span class='who'>${esc(u.name)}</span><span class='badge ${u.plan!=='free'?'pro':''}'>${u.plan==='free'?'Free':'Pro'}</span><button class='btn ghost sm' data-a='logout'>Log out</button>`:`<button class='btn ghost sm' data-a='login'>Log in</button><button class='btn sm' data-a='signup'>Sign up</button>`;dash();pricing();coaches();lib()}
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='ld'){const l=$('ldw');if(l)l.textContent='Logging for: '+wd(e.target.value)}else if(i==='lm')DR.m=e.target.value;else if(i==='lt')DR.t=e.target.value});
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='lt')DR.t=e.target.value;if(i==='ld'&&e.target.value)goDay(e.target.value)});
+render();
+
+/* newsletter signup (frontend only; backend comes next) */
+$('sf').onsubmit=e=>{e.preventDefault();const v=$('em').value.trim();$('msg').textContent='You’re in! First workout lands Monday. (Demo only until the backend is connected.)';$('em').value=''};
+</script>
+<script src='/app-api.js'></script>
+<script src='/membership.js'></script>
+<script src='/foundation.js'></script>
+<script src='/plan-engine.js'></script>
+<script src='/icons.js'></script>
+<script src='/pages.js'></script>
+<script src='/chat.js'></script>
+<script src='/library.js'></script>
+<script src='/player.js'></script>
+<script src='/plans.js'></script>
+<script src='/dashboard.js'></script>
+<script src='/pdf.js'></script>
+<script src='/events.js'></script>
+<script src='/offers.js'></script>
+<script src='/trainer.js'></script>
+<script src='/access.js'></script>
+<script src='/ai-common.js'></script>
+<script src='/ai-coach.js'></script>
+<script src='/insights.js'></script>
+<script src='/nutrition.js'></script>
+<script src='/wgen.js'></script>
+</body>
+</html>

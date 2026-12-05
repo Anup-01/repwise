@@ -1,0 +1,90 @@
+/* Loaded last. Two jobs: (1) the plan builder layout, so Training days and the plan header have room to breathe,
+   and (2) the shared "members only" look: lock cards, badges, blurred glimpses, the article counter. */
+
+/* ---------- plan builder: custom mode options ---------- */
+.cfg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 28px; align-items: start; }
+.cfg > section { min-width: 0; display: grid; gap: 10px; align-content: start; padding: 0; margin: 0; }
+.cfg-days { grid-column: 1 / -1; }
+.cfg-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.cfg-h h4 { margin: 0; font: 800 16px var(--disp, var(--body)); letter-spacing: -.01em; }
+.cfg-n { font: 700 13px var(--body); color: var(--brand-text, var(--brand)); white-space: nowrap; }
+.cfg-hint { margin: -4px 0 0; font-size: 13.5px; color: var(--mute); }
+.dayg { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.dayt { display: grid; gap: 3px; justify-items: center; align-content: center; min-height: 66px; padding: 8px 2px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); color: var(--mute); cursor: pointer; font-family: var(--body); transition: transform .12s, background .15s, border-color .15s; }
+.dayt b { font: 800 15px var(--body); color: var(--ink); letter-spacing: .01em; }
+.dayt small { font: 600 11.5px var(--body); color: inherit; white-space: nowrap; }
+.dayt:hover { border-color: var(--brand-text, var(--brand)); transform: translateY(-1px); }
+.dayt:focus-visible { outline: 2px solid var(--brand-text, var(--brand)); outline-offset: 2px; }
+.dayt[aria-pressed="true"] { background: var(--p-teal, var(--brand)); border-color: var(--p-teal, var(--brand)); color: var(--brand-ink, #07201c); box-shadow: 0 8px 18px -12px var(--p-teal, var(--brand)); }
+.dayt[aria-pressed="true"] b { color: inherit; }
+.cfg .pbc-f { display: grid; gap: 8px; width: 100%; }
+.cfg .pbc-l { font: 800 16px var(--disp, var(--body)); color: var(--ink); letter-spacing: -.01em; }
+.cfg .dd, .cfg .dd > summary { width: 100%; }
+.cfg .dd > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; }
+.cfg .dd-list { min-width: 100%; }
+.cfg-go .btn { width: 100%; min-height: 48px; justify-content: center; white-space: normal; text-align: center; }
+.cfg-go .pbc-l { display: block; }
+@media (max-width: 640px) { .cfg { grid-template-columns: 1fr; } .dayt .mv { display: none; } .dayt small { letter-spacing: -.01em; } .dayg { gap: 5px; } .dayt { min-height: 60px; border-radius: 12px; } .dayt b { font-size: 14px; } .dayt small { font-size: 10.5px; } }
+
+/* ---------- plan builder: header with the name and the buttons ---------- */
+.pm-head { position: static; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 16px; padding: 14px 16px; margin: 0 0 10px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.pm-name { min-width: 0; }
+.pm-name input { width: 100%; min-width: 0; height: 52px; text-overflow: ellipsis; }
+.pm-actions { display: flex; flex-wrap: nowrap; gap: 8px; justify-content: flex-end; width: auto; }
+.pm-actions .btn { white-space: nowrap; min-height: 48px; padding-inline: 18px; }
+@media (max-width: 860px) {
+  .pm-head { grid-template-columns: 1fr; }
+  .pm-actions { flex-wrap: wrap; justify-content: stretch; }
+  .pm-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .pm-actions .btn.hot { flex-basis: 100%; order: -1; }
+}
+.pb-tabs button { position: relative; }
+.pb-lock { margin-left: 4px; padding: 2px 8px; border-radius: 999px; font: 800 10.5px var(--body); letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--brand) 22%, transparent); color: var(--brand-text, var(--brand)); }
+.pb-tabs button[aria-selected="true"] .pb-lock { background: rgba(0, 0, 0, .18); color: inherit; }
+
+/* ---------- members only: lock card, badge, glimpse ---------- */
+.lockc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px; border-radius: 22px; border: 1.5px dashed color-mix(in srgb, var(--brand) 55%, var(--line)); background: color-mix(in srgb, var(--brand) 7%, var(--surface)); }
+.lockc-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--brand) 20%, transparent); color: var(--brand-text, var(--brand)); }
+.lockc h3 { margin: 0 0 6px; font: 800 20px var(--disp, var(--body)); letter-spacing: -.01em; }
+.lockc p { margin: 0 0 6px; color: var(--mute); line-height: 1.5; }
+.lockc ul { margin: 8px 0 4px; padding-left: 18px; color: var(--mute); display: grid; gap: 3px; }
+.lockc-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.lockc.slim { padding: 14px 16px; gap: 12px; border-radius: 16px; align-items: center; }
+.lockc.slim .lockc-ic { width: 40px; height: 40px; border-radius: 12px; }
+.lockc.slim h3 { font-size: 16px; margin: 0 0 2px; } .lockc.slim p { margin: 0; font-size: 14px; }
+.lockc.slim .lockc-a { margin: 0; grid-column: 1 / -1; }
+@media (max-width: 560px) { .lockc { grid-template-columns: 1fr; padding: 18px; } }
+.gl { position: relative; border-radius: 20px; overflow: hidden; }
+.gl-blur { filter: blur(7px) saturate(.8); opacity: .75; pointer-events: none; user-select: none; }
+.gl-over { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 55%, transparent)); }
+.gl-over .lockc { max-width: 520px; background: var(--surface); box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .5); }
+.gate-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; justify-content: space-between; margin: 0 auto 18px; padding: 12px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--line)); background: color-mix(in srgb, var(--brand) 9%, var(--surface)); }
+.gate-bar p { margin: 0; flex: 1 1 260px; font-size: 14.5px; }
+.gate-bar b { font-weight: 800; }
+.xlock { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font: 700 11.5px var(--body); background: color-mix(in srgb, var(--mute) 16%, transparent); color: var(--mute); }
+.vlocked { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); background: var(--bg); color: var(--mute); font-size: 14px; }
+.vlocked b { color: var(--ink); display: block; font-size: 14.5px; }
+.vlocked .btn { margin-left: auto; white-space: nowrap; }
+.arts-count { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font: 700 13px var(--body); background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand-text, var(--brand)); }
+.tier-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 12px var(--body); background: color-mix(in srgb, var(--mute) 14%, transparent); color: var(--ink); white-space: nowrap; }
+.tier-badge.m1 { background: color-mix(in srgb, #3b82f6 18%, transparent); } .tier-badge.m6 { background: color-mix(in srgb, #8b5cf6 20%, transparent); } .tier-badge.m12 { background: color-mix(in srgb, #f59e0b 26%, transparent); } .tier-badge.staff { background: color-mix(in srgb, #10b981 22%, transparent); }
+
+/* the AI pages stay visible as a preview for accounts without a membership */
+.locked-ai > *:not(.gate-bar):not(.aitabs) { filter: blur(4px); opacity: .6; pointer-events: none; user-select: none; max-height: 520px; overflow: hidden; }
+.locked-ai > .gate-bar { position: relative; z-index: 2; }
+.art-teaser { position: relative; max-height: 150px; overflow: hidden; margin-bottom: 18px; }
+.art-teaser::after { content: ""; position: absolute; inset: auto 0 0 0; height: 90px; background: linear-gradient(transparent, var(--bg)); }
+
+/* dashboard glimpse for accounts without a membership */
+.gl-sample { min-height: 220px; }
+.gls-row { display: flex; align-items: flex-end; gap: 10px; height: 110px; margin: 14px 0; }
+.gls-row i { flex: 1; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 40%, transparent)); }
+.gls-stats { display: flex; gap: 22px; flex-wrap: wrap; } .gls-stats b { display: block; font: 800 22px var(--disp, var(--body)); }
+.gl-note { margin: 12px 0; }
+[data-panel][hidden] { display: none !important; }
+
+/* the upgrade dialog: the lock card stacks inside a narrow dialog */
+dialog:has(.lockc) { max-width: 460px; }
+dialog .lockc { grid-template-columns: 1fr; border-style: solid; padding: 18px; gap: 12px; }
+dialog .lockc-ic { width: 44px; height: 44px; }
+dialog .lockc h3 { font-size: 20px; margin: 0 0 6px; }

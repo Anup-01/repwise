@@ -1,0 +1,22 @@
+{
+  "name": "repwise-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Repwise fitness site: API, database, payments and the web page, with zero npm dependencies",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "seed-articles": "node --disable-warning=ExperimentalWarning scripts/seed-articles.js",
+    "create-admin": "node --disable-warning=ExperimentalWarning scripts/create-admin.js",
+    "check:razorpay": "node --disable-warning=ExperimentalWarning scripts/check-razorpay.js",
+    "check:google": "node --disable-warning=ExperimentalWarning scripts/check-google.js",
+    "check:email": "node --disable-warning=ExperimentalWarning scripts/check-email.js",
+    "import-foods": "node --disable-warning=ExperimentalWarning scripts/import-foods.js",
+    "seed-library": "node --disable-warning=ExperimentalWarning scripts/seed-library.js"
+  }
+}
