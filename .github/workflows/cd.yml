@@ -35,10 +35,14 @@ jobs:
 
       - name: Verify deployment environment
         run: |
+          set -e
           docker info
           minikube status
           kubectl config current-context
           kubectl get deployment repwise -n repwise
+          kubectl get secret repwise-secrets -n repwise
+          test "$(kubectl get pvc repwise-data-pvc -n repwise -o jsonpath='{.status.phase}')" = "Bound"
+          test "$(kubectl get pvc repwise-media-pvc -n repwise -o jsonpath='{.status.phase}')" = "Bound"
 
       - name: Build Docker image
         run: docker build -t repwise:${IMAGE_TAG} .
@@ -46,24 +50,45 @@ jobs:
       - name: Load image into Minikube
         run: minikube image load repwise:${IMAGE_TAG}
 
-      - name: Deploy Repwise to Kubernetes
+      - name: Apply Kubernetes manifest and deploy
         run: |
           set -e
 
-          kubectl set image deployment/repwise \
-            repwise=repwise:${IMAGE_TAG} \
-            -n repwise
+          CONFIG_BACKUP="$(mktemp)"
+          DEPLOY_MANIFEST="$(mktemp)"
+
+          kubectl get configmap repwise-config -n repwise -o yaml > "$CONFIG_BACKUP"
+
+          sed "s|repwise:IMAGE_TAG|repwise:${IMAGE_TAG}|g" \
+            k8s/repwise.yaml > "$DEPLOY_MANIFEST"
+
+          if grep -q 'repwise:IMAGE_TAG' "$DEPLOY_MANIFEST"; then
+            echo "Image placeholder was not replaced."
+            exit 1
+          fi
+
+          kubectl apply --dry-run=client -f "$DEPLOY_MANIFEST"
+
+          if ! kubectl apply -f "$DEPLOY_MANIFEST"; then
+            echo "Manifest apply failed. Restoring previous ConfigMap..."
+            kubectl apply -f "$CONFIG_BACKUP"
+            exit 1
+          fi
 
           if ! kubectl rollout status deployment/repwise \
             -n repwise --timeout=180s; then
-            echo "Deployment failed. Rolling back..."
+            echo "Deployment failed. Restoring ConfigMap and rolling back..."
+            kubectl apply -f "$CONFIG_BACKUP"
             kubectl rollout undo deployment/repwise -n repwise
             kubectl rollout status deployment/repwise \
               -n repwise --timeout=180s
             exit 1
           fi
 
+          rm -f "$CONFIG_BACKUP" "$DEPLOY_MANIFEST"
+
       - name: Verify deployed version
         run: |
           kubectl get deployment repwise -n repwise
           kubectl get pods -n repwise
+          kubectl get pvc -n repwise
