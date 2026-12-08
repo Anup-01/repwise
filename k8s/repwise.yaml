@@ -1,0 +1,102 @@
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: repwise
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: repwise-data-pvc
+  namespace: repwise
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: repwise-media-pvc
+  namespace: repwise
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: repwise-config
+  namespace: repwise
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  DB_PATH: "/app/data/repwise.db"
+  MEDIA_DIR: "/app/private-media"
+  APP_ORIGIN: "http://localhost:30080"
+  TRUST_PROXY: "0"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: repwise
+  namespace: repwise
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: repwise
+  template:
+    metadata:
+      labels:
+        app: repwise
+    spec:
+      containers:
+        - name: repwise
+          image: repwise:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: repwise-config
+            - secretRef:
+                name: repwise-secrets
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            - name: media
+              mountPath: /app/private-media
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: repwise-data-pvc
+        - name: media
+          persistentVolumeClaim:
+            claimName: repwise-media-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: repwise-service
+  namespace: repwise
+spec:
+  type: NodePort
+  selector:
+    app: repwise
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30080
